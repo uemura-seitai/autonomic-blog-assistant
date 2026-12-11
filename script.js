@@ -69,7 +69,7 @@ render();renderInlineImageStep('director');updateImageUrlFields();load();renderD
 
 // GitHub Pagesでも、読み込み済みの画面をオフラインで再表示できるようにする。
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{}));
 }
 
 // うえむら整体院HPブログは、既存6STEPとは完全に別の保存領域・DOMを使う。
