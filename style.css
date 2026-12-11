@@ -85,6 +85,14 @@ button:active { transform:scale(.99); } button:focus-visible, summary:focus-visi
 .title-history-picker { margin-top:12px; padding:12px; background:#f7fbf9; border:1px solid #b8d3cd; border-radius:10px; }
 .title-history-picker-head { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--green); }
 .title-history-close { width:auto; min-height:40px; margin:0; padding:7px 10px; white-space:nowrap; font-size:.86rem; }
+.director-status-sync { margin-top:10px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.director-status-sync p { margin:0; color:var(--muted); font-size:.86rem; }
+.director-status-sync .director-status-auth-hint { margin-top:4px; font-size:.78rem; }
+.director-status-sync label { margin-top:8px; font-size:.84rem; }
+.director-status-sync input { min-height:42px; padding:8px 10px; }
+.director-status-sync button { min-height:42px; margin-top:8px; padding:8px 10px; font-size:.86rem; }
+.director-status-sync-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.director-status-sync-actions button { flex:1 1 190px; margin-top:8px; }
 .title-history-summary, .title-history-status { min-height:1.4em; margin:10px 0 0; color:var(--green); font-size:.9rem; font-weight:700; }
 .title-history-status { color:var(--muted); font-weight:400; }
 .title-history-controls { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }

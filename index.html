@@ -10,7 +10,7 @@
   <title>ブログ作成補助ツール</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./style.css?v=20261211-posted-status" />
+  <link rel="stylesheet" href="./style.css?v=20261211-shared-status" />
 </head>
 <body id="top">
   <header class="topbar">
@@ -35,6 +35,19 @@
       <section class="title-history-picker" id="title-history-picker" hidden aria-label="HPブログ健康記事一覧">
         <div class="title-history-picker-head"><strong>HPブログ健康記事一覧</strong><button type="button" class="secondary title-history-close" id="closeTitleHistoryPicker">一覧を閉じる</button></div>
         <p class="title-history-summary" id="title-history-summary" aria-live="polite"></p>
+        <section class="director-status-sync" aria-label="院長ブログの投稿状態共有">
+          <p id="directorStatusSyncMessage" aria-live="polite">共有状態に接続していません。</p>
+          <p class="director-status-auth-hint">認証情報はこのブラウザーのセッション中だけ保持します。</p>
+          <form id="directorStatusLogin">
+            <label>投稿状態管理用WordPressユーザー名<input id="directorStatusUsername" autocomplete="username" required></label>
+            <label>アプリケーションパスワード<input id="directorStatusPassword" type="password" autocomplete="current-password" required></label>
+            <button type="submit" class="secondary">共通状態に接続</button>
+          </form>
+          <div class="director-status-sync-actions" id="directorStatusConnectedActions" hidden>
+            <button type="button" class="secondary" id="importDirectorLocalStatuses" hidden>この端末の未同期状態を確認</button>
+            <button type="button" class="secondary" id="disconnectDirectorStatusSync">接続を解除</button>
+          </div>
+        </section>
         <label class="health-post-search-label">記事検索<input id="healthPostSearch" type="search" placeholder="HPブログ投稿タイトルを検索" aria-label="HPブログ投稿タイトルを検索"></label>
         <div class="title-history-controls" aria-label="記事一覧の操作">
           <button type="button" class="secondary is-active" id="sortHealthPostsOldest" aria-pressed="true">古い順</button>
@@ -93,6 +106,6 @@
     </div>
   </main>
   <footer><a href="#top">ページ上部へ戻る</a></footer>
-  <script src="./script.js?v=20261211-posted-status"></script>
+  <script src="./script.js?v=20261211-shared-status"></script>
 </body>
 </html>
