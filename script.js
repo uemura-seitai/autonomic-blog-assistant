@@ -133,7 +133,7 @@ const HP_BLOG_CATEGORY_CONFIG={
 const DIRECTOR_WP_API='https://ima-shinshin.site/wp-json/wp/v2';
 const HP_POST_RECONCILIATION_STORAGE_KEY='uemura-hp-post-reconciliation-v1';
 let healthPostsState={status:'idle',posts:[],totalPosts:0,excludedNoticeCount:0,unclassified:[],fetchedAt:'',error:'',directorStatus:'idle',directorPosts:[],directorError:''};
-let healthPostsSort='newest';
+let healthPostsSort='oldest';
 let healthPostsSearch='';
 let healthPostsView='pending';
 class HealthPostsFetchError extends Error{constructor(kind,message){super(message);this.kind=kind;}}
@@ -385,7 +385,7 @@ function directorHpPostStatuses(){try{const data=JSON.parse(localStorage.getItem
 function toggleDirectorHpPostStatus(postId){const statuses=directorHpPostStatuses(),id=String(postId);if(statuses[id])delete statuses[id];else statuses[id]={changedAt:new Date().toISOString()};localStorage.setItem(DIRECTOR_HP_POST_STATUS_STORAGE_KEY,JSON.stringify(statuses));renderTitleHistory();}
 function renderHealthPostItem(post){const number=String(post.number||0).padStart(3,'0'),posted=Boolean(directorHpPostStatuses()[String(post.id)]);return `<article class="title-history-item health-post-item${posted?' is-posted':''}"><div class="health-post-details"><strong>No.${number}</strong><span>公開日：${esc(formatHealthPostDate(post))}</span><p>${esc(post.title)}</p><a href="${esc(post.link)}" target="_blank" rel="noopener noreferrer">HPブログで確認</a></div><div class="director-post-actions"><button type="button" class="title-history-select" data-select-hp-post-id="${post.id}">この記事を選択して作成</button><button type="button" class="secondary" data-toggle-director-hp-post-id="${post.id}">${posted?'未投稿に戻す':'投稿済みにする'}</button></div>${posted?'<p class="health-post-status is-posted">投稿済み（ツール内の管理状態）</p>':''}</article>`;}
 async function refreshHealthPosts(){healthPostsState={status:'loading',posts:[],totalPosts:0,excludedNoticeCount:0,unclassified:[],fetchedAt:'',error:'',directorStatus:'idle',directorPosts:[],directorError:''};renderTitleHistory();try{healthPostsState={status:'success',...(await fetchHealthPosts()),directorStatus:'idle',directorPosts:[],directorError:''};}catch(error){healthPostsState={status:error instanceof HealthPostsFetchError?error.kind:'failed',posts:[],totalPosts:0,excludedNoticeCount:0,unclassified:[],fetchedAt:'',error:error?.message||'記事一覧を取得できませんでした。再試行してください。',directorStatus:'idle',directorPosts:[],directorError:''};}renderTitleHistory();}
-function openTitleHistoryPicker(){const picker=clinicEl('title-history-picker');picker.hidden=false;healthPostsSort='newest';healthPostsSearch='';healthPostsView='pending';const search=clinicEl('healthPostSearch');if(search)search.value='';refreshHealthPosts();}
+function openTitleHistoryPicker(){const picker=clinicEl('title-history-picker');picker.hidden=false;healthPostsSort='oldest';healthPostsSearch='';healthPostsView='pending';const search=clinicEl('healthPostSearch');if(search)search.value='';refreshHealthPosts();}
 function clinicPostTitleFromStep1(answer){const match=answer.match(/^\s*投稿タイトル\s*[：:]\s*(.+?)\s*$/m);return match?match[1].trim():'';}
 function migrateSavedClinicTitle(){
   if(localStorage.getItem(TITLE_HISTORY_STORAGE_KEY)!==null)return;
