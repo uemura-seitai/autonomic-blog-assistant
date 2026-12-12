@@ -1,5 +1,5 @@
-const CACHE_NAME = 'autonomic-blog-assistant-v11';
-const APP_FILES = ['./', './index.html', './style.css?v=20261211-auth-header', './script.js?v=20261211-auth-header', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'autonomic-blog-assistant-v12';
+const APP_FILES = ['./', './index.html', './style.css?v=20261211-auth-header', './script.js?v=20261212-batch-button-fix', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
